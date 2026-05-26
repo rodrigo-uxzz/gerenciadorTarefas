@@ -28,6 +28,16 @@
   color: #61dafb;
 }
 
+html, body {
+  overflow-y: auto;
+  height: auto;
+}
+
+#root {
+  overflow-y: auto;
+  height: auto;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);

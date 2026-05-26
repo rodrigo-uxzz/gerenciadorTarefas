@@ -9,7 +9,7 @@ function Criar() {
   const [nome, setNome] = useState("");
   const [data_inicio, setData_inicio] = useState("");
   const [data_termino, setData_termino] = useState("");
-  const [categoria, setCategoria] = useState("");
+  const [categoria, setCategoria] = useState("Trabalho");
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -17,9 +17,10 @@ function Criar() {
     if (!token) {
       navigate("/"); // manda pro login
     }
-  },);
+  });
 
   function criarTarefa() {
+    console.log({ nome, data_inicio, data_termino, categoria });
     if (token) {
       fetch("http://localhost:8000/api/createTar", {
         method: "POST",
@@ -99,8 +100,8 @@ function Criar() {
             </div>
             <span className="criar-badge">nova</span>
           </div>
-
           <div className="criar-form-card">
+            <label className="criar-subtitle">Título da taréfa</label>
             <input
               type="text"
               className="form-control mb-3"
@@ -112,6 +113,7 @@ function Criar() {
               placeholder="Nome"
               onChange={(e) => setNome(e.target.value)}
             />
+            <label className="criar-subtitle">Data de Início</label>
             <input
               type="date"
               className="form-control mb-3"
@@ -123,6 +125,7 @@ function Criar() {
               placeholder="Data de Início"
               onChange={(e) => setData_inicio(e.target.value)}
             />
+            <label className="criar-subtitle">Data de Término</label>
             <input
               type="date"
               className="form-control mb-3"
@@ -134,7 +137,7 @@ function Criar() {
               placeholder="Data de Término"
               onChange={(e) => setData_termino(e.target.value)}
             />
-
+            <label className="criar-subtitle">Tipo de tarefa</label>
             <select
               className="form-select mb-3"
               style={{
@@ -145,9 +148,9 @@ function Criar() {
               value={categoria}
               onChange={(e) => setCategoria(e.target.value)}
             >
-              <option>Trabalho</option>
-              <option>Estudo</option>
-              <option>Lazer</option>
+              <option value="Trabalho">Trabalho</option>
+              <option value="Estudo">Estudo</option>
+              <option value="Lazer">Lazer</option>
             </select>
 
             <div className="d-flex justify-content-between">

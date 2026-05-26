@@ -16,7 +16,7 @@ function Tarefas() {
       atualizarLista(); // carrega tarefas
     }
   }, []);
-  
+
   function atualizarLista() {
     fetch("http://localhost:8000/api/tarefa", {
       method: "GET",
@@ -136,6 +136,14 @@ function Tarefas() {
                       onClick={() => navigate("/criar")}
                     >
                       Criar Tarefa
+                    </button>
+                  </li>
+                  <li className="nav-item">
+                    <button
+                      className="nav-link"
+                      onClick={() => navigate("/dashboard")}
+                    >
+                      Dashboard
                     </button>
                   </li>
                   <li className="nav-item">
